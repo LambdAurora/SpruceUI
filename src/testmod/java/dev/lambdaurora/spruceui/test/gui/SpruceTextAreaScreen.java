@@ -37,7 +37,7 @@ public class SpruceTextAreaScreen extends SpruceScreen {
 	protected void init() {
 		super.init();
 
-		this.addRenderableOnly(new SpruceLabelWidget(
+		this.addRenderableWidget(new SpruceLabelWidget(
 				Position.of(0, 8), this.title, this.width,
 				SpruceTextAlignment.CENTER
 		));

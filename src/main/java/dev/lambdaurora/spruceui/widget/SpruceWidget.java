@@ -12,6 +12,7 @@ package dev.lambdaurora.spruceui.widget;
 import dev.lambdaurora.spruceui.Position;
 import dev.lambdaurora.spruceui.SprucePositioned;
 import net.minecraft.client.gui.narration.NarratableEntry;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 
 /**
  * Represents a widget.
@@ -114,7 +115,7 @@ public interface SpruceWidget extends SprucePositioned, SpruceElement, Narratabl
 	 * @return {@code true} if the widget is hovered, else {@code false}
 	 */
 	default boolean isMouseHovered() {
-		return this.narrationPriority() == NarrationPriority.HOVERED;
+		return this.narrationPriority(NarrationTrigger.SYSTEM) == NarrationPriority.HOVERED;
 	}
 
 	/**

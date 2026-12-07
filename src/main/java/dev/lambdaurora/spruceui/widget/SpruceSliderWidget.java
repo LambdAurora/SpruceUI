@@ -13,11 +13,10 @@ import dev.lambdaurora.spruceui.Position;
 import dev.lambdaurora.spruceui.navigation.NavigationEvent;
 import dev.lambdaurora.spruceui.render.SpruceGuiGraphics;
 import dev.lambdaurora.spruceui.tooltip.Tooltipable;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenAxis;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 
 import java.util.function.Consumer;
 
@@ -25,7 +24,7 @@ import java.util.function.Consumer;
  * Represents a slider widget.
  *
  * @author LambdAurora
- * @version 9.0.0
+ * @version 13.0.0
  * @since 1.0.0
  */
 public class SpruceSliderWidget extends AbstractSpruceButtonWidget implements Tooltipable {
@@ -70,7 +69,7 @@ public class SpruceSliderWidget extends AbstractSpruceButtonWidget implements To
 	 */
 	private void setValue(double value) {
 		double oldValue = this.value;
-		this.value = Mth.clamp(value, 0.0D, 1.0D);
+		this.value = Math.clamp(value, 0.0D, 1.0D);
 		if (oldValue != this.value) {
 			this.applyValue();
 		}
@@ -170,10 +169,10 @@ public class SpruceSliderWidget extends AbstractSpruceButtonWidget implements To
 	}
 
 	@Override
-	protected void extractButton(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	protected void extractButton(SpruceGuiGraphics graphics) {
 		final Identifier texture = this.isFocusedOrHovered() ? SLIDER_HANDLE_HIGHLIGHTED : SLIDER_HANDLE;
 		graphics.blitSprite(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				texture,
 				this.getX() + (int) (this.value * (double) (this.getWidth() - 8)), this.getY(),
 				8, 20
@@ -183,7 +182,7 @@ public class SpruceSliderWidget extends AbstractSpruceButtonWidget implements To
 			this.inUse = false;
 		}
 
-		super.extractButton(graphics, mouseX, mouseY, delta);
+		super.extractButton(graphics);
 	}
 
 	/* Narration */

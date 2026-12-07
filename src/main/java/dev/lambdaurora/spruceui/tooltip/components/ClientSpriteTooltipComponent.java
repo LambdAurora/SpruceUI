@@ -12,7 +12,7 @@ package dev.lambdaurora.spruceui.tooltip.components;
 import dev.lambdaurora.spruceui.SpruceTextAlignment;
 import dev.lambdaurora.spruceui.render.SpruceGuiGraphics;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -56,6 +56,6 @@ public record ClientSpriteTooltipComponent(
 			case RIGHT -> x + width - this.width;
 		};
 
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.spriteId, actualX, y, this.width, this.height);
+		graphics.blitSprite(GuiPipeline.TEXTURED, this.spriteId, actualX, y, this.width, this.height);
 	}
 }

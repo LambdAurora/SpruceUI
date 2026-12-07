@@ -16,7 +16,7 @@ import dev.lambdaurora.spruceui.widget.SpruceWidget;
  * Represents an empty border.
  *
  * @author LambdAurora
- * @version 8.0.0
+ * @version 13.0.0
  * @since 2.0.0
  */
 public final class EmptyBorder implements Border {
@@ -26,7 +26,7 @@ public final class EmptyBorder implements Border {
 	}
 
 	@Override
-	public void extractRenderState(SpruceGuiGraphics graphics, SpruceWidget widget, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(SpruceGuiGraphics graphics, SpruceWidget widget) {
 	}
 
 	@Override

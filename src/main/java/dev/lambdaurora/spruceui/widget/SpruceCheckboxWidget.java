@@ -12,8 +12,8 @@ package dev.lambdaurora.spruceui.widget;
 import dev.lambdaurora.spruceui.Position;
 import dev.lambdaurora.spruceui.SpruceUI;
 import dev.lambdaurora.spruceui.render.SpruceGuiGraphics;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -23,7 +23,7 @@ import net.minecraft.util.Mth;
  * Represents a checkbox widget.
  *
  * @author LambdAurora
- * @version 8.0.0
+ * @version 13.0.0
  * @since 1.0.0
  */
 public class SpruceCheckboxWidget extends AbstractSpruceBooleanButtonWidget {
@@ -91,17 +91,17 @@ public class SpruceCheckboxWidget extends AbstractSpruceBooleanButtonWidget {
 	/* Rendering */
 
 	@Override
-	protected void extractButton(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	protected void extractButton(SpruceGuiGraphics graphics) {
 		if (this.getValue()) {
 			graphics.blitSprite(
-					RenderPipelines.GUI_TEXTURED, CHECKED_TEXTURE,
+					GuiPipeline.TEXTURED, CHECKED_TEXTURE,
 					this.getX(), this.getY(),
 					this.getHeight(), this.getHeight(),
 					this.colored ? 0xff00ff00 : -1
 			);
 		} else if (this.showCross) {
 			graphics.blitSprite(
-					RenderPipelines.GUI_TEXTURED, CROSSED_TEXTURE,
+					GuiPipeline.TEXTURED, CROSSED_TEXTURE,
 					this.getX(), this.getY(),
 					this.getHeight(), this.getHeight(),
 					this.colored ? 0xffff0000 : -1
@@ -120,9 +120,9 @@ public class SpruceCheckboxWidget extends AbstractSpruceBooleanButtonWidget {
 	}
 
 	@Override
-	protected void extractBackground(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	protected void extractBackground(SpruceGuiGraphics graphics) {
 		graphics.blitSprite(
-				RenderPipelines.GUI_TEXTURED, BACKGROUND_TEXTURE.get(this.isActive(), this.isFocusedOrHovered()),
+				GuiPipeline.TEXTURED, BACKGROUND_TEXTURE.get(this.isActive(), this.isFocusedOrHovered()),
 				this.getX(), this.getY(),
 				this.getHeight(), this.getHeight()
 		);

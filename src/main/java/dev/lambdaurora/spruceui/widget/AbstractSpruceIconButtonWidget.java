@@ -24,11 +24,11 @@ public abstract class AbstractSpruceIconButtonWidget extends SpruceButtonWidget 
 	 *
 	 * @return the x-offset the icon creates
 	 */
-	protected abstract int renderIcon(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta);
+	protected abstract int renderIcon(SpruceGuiGraphics graphics);
 
 	@Override
-	protected void extractButton(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-		int iconWidth = this.renderIcon(graphics, mouseX, mouseY, delta);
+	protected void extractButton(SpruceGuiGraphics graphics) {
+		int iconWidth = this.renderIcon(graphics);
 		if (!this.getMessage().getString().isEmpty()) {
 			int color = this.isActive() ? 16777215 : 10526880;
 			graphics.centeredShadowedText(this.client.font, this.getMessage(),

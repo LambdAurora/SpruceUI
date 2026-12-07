@@ -16,6 +16,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -29,7 +30,7 @@ import org.jspecify.annotations.Nullable;
  * Represents a widget.
  *
  * @author LambdAurora
- * @version 9.0.0
+ * @version 13.0.0
  * @since 2.0.0
  */
 public abstract class AbstractSpruceWidget implements SpruceWidget {
@@ -86,7 +87,7 @@ public abstract class AbstractSpruceWidget implements SpruceWidget {
 	}
 
 	@Override
-	public NarrationPriority narrationPriority() {
+	public NarrationPriority narrationPriority(NarrationTrigger narrationTrigger) {
 		if (this.focused) return NarrationPriority.FOCUSED;
 		else if (this.hovered) return NarrationPriority.HOVERED;
 		else return NarrationPriority.NONE;
@@ -248,14 +249,14 @@ public abstract class AbstractSpruceWidget implements SpruceWidget {
 	/* Rendering */
 
 	@Override
-	public final void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		this.extractRenderState(new SpruceGuiGraphics(graphics), mouseX, mouseY, delta);
+	public final void extractRenderState(GuiGraphicsExtractor graphics) {
+		this.extractRenderState(new SpruceGuiGraphics(graphics));
 	}
 
-	public void extractRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(SpruceGuiGraphics graphics) {
 		if (this.isVisible()) {
-			this.hovered = mouseX >= this.getX() && mouseY >= this.getY()
-					&& mouseX < this.getX() + this.getWidth() && mouseY < this.getY() + this.getHeight();
+			this.hovered = graphics.mouseX() >= this.getX() && graphics.mouseY() >= this.getY()
+					&& graphics.mouseX() < this.getX() + this.getWidth() && graphics.mouseY() < this.getY() + this.getHeight();
 
 			if (this.dragging && !this.isMouseHovered()) {
 				if (Util.getMillis() - this.lastDrag > 60) {
@@ -263,8 +264,8 @@ public abstract class AbstractSpruceWidget implements SpruceWidget {
 				}
 			}
 
-			this.extractBackground(graphics, mouseX, mouseY, delta);
-			this.extractWidgetRenderState(graphics, mouseX, mouseY, delta);
+			this.extractBackground(graphics);
+			this.extractWidgetRenderState(graphics);
 
 			this.wasHovered = this.isMouseHovered();
 		} else {
@@ -276,27 +277,21 @@ public abstract class AbstractSpruceWidget implements SpruceWidget {
 	 * Renders the widget.
 	 *
 	 * @param graphics the GUI graphics instance to render with
-	 * @param mouseX the mouse X-coordinate
-	 * @param mouseY the mouse Y-coordinate
-	 * @param delta the tick delta
 	 */
-	protected abstract void extractWidgetRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta);
+	protected abstract void extractWidgetRenderState(SpruceGuiGraphics graphics);
 
 	/**
 	 * Renders the background of the widget.
 	 *
 	 * @param graphics the GUI graphics instance to render with
-	 * @param mouseX the mouse X-coordinate
-	 * @param mouseY the mouse Y-coordinate
-	 * @param delta the tick delta
 	 */
-	protected void extractBackground(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	protected void extractBackground(SpruceGuiGraphics graphics) {
 	}
 
 	/* Sound */
 
 	public void playDownSound() {
-		this.client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.f));
+		this.client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 	}
 
 	/* Narration */

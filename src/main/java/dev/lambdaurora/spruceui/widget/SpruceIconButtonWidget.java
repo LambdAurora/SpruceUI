@@ -23,7 +23,7 @@ public class SpruceIconButtonWidget extends AbstractSpruceIconButtonWidget {
 	 *
 	 * @return the x-offset the icon creates
 	 */
-	protected int renderIcon(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	protected int renderIcon(SpruceGuiGraphics graphics) {
 		return 0;
 	}
 }

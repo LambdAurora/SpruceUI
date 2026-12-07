@@ -17,7 +17,7 @@ import net.minecraft.client.gui.components.Renderable;
  * Represents something that can be rendered.
  *
  * @author LambdAurora
- * @version 8.0.0
+ * @version 13.0.0
  * @since 8.0.0
  */
 public interface SpruceRenderable extends Renderable {
@@ -25,14 +25,10 @@ public interface SpruceRenderable extends Renderable {
 	 * Renders the graphical user interface (GUI) element.
 	 *
 	 * @param graphics the graphics object used for rendering
-	 * @param mouseX the X-coordinate of the mouse cursor
-	 * @param mouseY the Y-coordinate of the mouse cursor
-	 * @param tickDelta the partial tick time
 	 */
-	void extractRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float tickDelta);
+	void extractRenderState(SpruceGuiGraphics graphics);
 
-
-	default void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float tickDelta) {
-		this.extractRenderState(SpruceGuiGraphics.of(graphics), mouseX, mouseY, tickDelta);
+	default void extractRenderState(GuiGraphicsExtractor graphics) {
+		this.extractRenderState(SpruceGuiGraphics.of(graphics));
 	}
 }

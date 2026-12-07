@@ -41,19 +41,19 @@ public class GuiMixin {
 			method = "extractRenderState",
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/neoforged/neoforge/client/ClientHooks;extractScreen(Lnet/minecraft/client/gui/screens/Screen;Ljava/util/Stack;Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+					target = "Lnet/neoforged/neoforge/client/ClientHooks;extractScreen(Lnet/minecraft/client/gui/screens/Screen;Ljava/util/Stack;Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
 					remap = false
 			)
 	)
 	private void spruceui$onRenderScreen(
-			Screen currentScreen, Stack<Screen> screenLayers, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float tickDelta, Operation<Void> operation
+			Screen currentScreen, Stack<Screen> screenLayers, GuiGraphicsExtractor graphics, Operation<Void> operation
 	) {
 		var sprucedGraphics = SpruceGuiGraphics.of(graphics);
 
 		ScreenEvents.BEFORE_EXTRACT.forContext(currentScreen).invoker()
-				.onBeforeExtractScreen(currentScreen, sprucedGraphics, mouseX, mouseY, tickDelta);
-		operation.call(currentScreen, screenLayers, graphics, mouseX, mouseY, tickDelta);
+				.onBeforeExtractScreen(currentScreen, sprucedGraphics, sprucedGraphics.mouseX(), sprucedGraphics.mouseY(), sprucedGraphics.tickDelta());
+		operation.call(currentScreen, screenLayers, graphics);
 		ScreenEvents.AFTER_EXTRACT.forContext(currentScreen).invoker()
-				.onAfterExtractScreen(currentScreen, sprucedGraphics, mouseX, mouseY, tickDelta);
+				.onAfterExtractScreen(currentScreen, sprucedGraphics, sprucedGraphics.mouseX(), sprucedGraphics.mouseY(), sprucedGraphics.tickDelta());
 	}
 }

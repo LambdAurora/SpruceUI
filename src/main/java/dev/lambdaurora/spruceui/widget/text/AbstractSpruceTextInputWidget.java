@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  * Represents a text input widget.
  *
  * @author LambdAurora
- * @version 9.0.0
+ * @version 13.0.0
  * @since 2.1.0
  */
 public abstract class AbstractSpruceTextInputWidget<C extends AbstractSpruceTextInputWidget.Cursor<C>>
@@ -231,8 +231,8 @@ public abstract class AbstractSpruceTextInputWidget<C extends AbstractSpruceText
 	/* Rendering */
 
 	@Override
-	protected void extractWidgetRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-		this.getBorder().extractRenderState(graphics, this, mouseX, mouseY, delta);
+	protected void extractWidgetRenderState(SpruceGuiGraphics graphics) {
+		this.getBorder().extractRenderState(graphics, this);
 
 		if (this.isMouseHovered()) {
 			graphics.requestCursor(this.isEditable() ? CursorTypes.IBEAM : CursorTypes.NOT_ALLOWED);
@@ -240,8 +240,8 @@ public abstract class AbstractSpruceTextInputWidget<C extends AbstractSpruceText
 	}
 
 	@Override
-	protected void extractBackground(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-		this.getBackground().extractRenderState(graphics, this, 0, mouseX, mouseY, delta);
+	protected void extractBackground(SpruceGuiGraphics graphics) {
+		this.getBackground().extractRenderState(graphics, this, 0);
 	}
 
 	/* Narration */

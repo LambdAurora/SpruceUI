@@ -11,7 +11,7 @@ package dev.lambdaurora.spruceui.widget;
 
 import dev.lambdaurora.spruceui.Position;
 import dev.lambdaurora.spruceui.render.SpruceGuiGraphics;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -19,7 +19,7 @@ import net.minecraft.resources.Identifier;
  * Represents a textured button widget.
  *
  * @author LambdAurora
- * @version 8.0.0
+ * @version 13.0.0
  * @since 2.0.0
  */
 public class SpruceTexturedButtonWidget extends SpruceButtonWidget {
@@ -61,20 +61,20 @@ public class SpruceTexturedButtonWidget extends SpruceButtonWidget {
 	/* Rendering */
 
 	@Override
-	protected void extractButton(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	protected void extractButton(SpruceGuiGraphics graphics) {
 		if (this.showMessage)
-			super.extractButton(graphics, mouseX, mouseY, delta);
+			super.extractButton(graphics);
 	}
 
 	@Override
-	protected void extractBackground(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	protected void extractBackground(SpruceGuiGraphics graphics) {
 		int v = this.v;
 		if (this.isFocusedOrHovered()) {
 			v += this.hoveredVOffset;
 		}
 
 		graphics.blit(
-				RenderPipelines.GUI_TEXTURED, this.texture,
+				GuiPipeline.TEXTURED, this.texture,
 				this.getX(), this.getY(),
 				this.u, v,
 				this.getWidth(), this.getHeight(),

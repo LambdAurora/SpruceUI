@@ -10,9 +10,9 @@
 package dev.lambdaurora.spruceui.render.state;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
@@ -38,12 +38,12 @@ import org.joml.Matrix3x2f;
 /// @param scissorArea the scissor area
 /// @param bounds the bounds of this rectangle
 ///
-/// @version 12.0.0
+/// @version 13.0.0
 /// @since 8.0.0
 /// @author LambdAurora
 @Environment(EnvType.CLIENT)
 public record ColoredRectangleRenderState(
-		RenderPipeline pipeline, TextureSetup textureSetup,
+		GuiPipeline pipeline, TextureSetup textureSetup,
 		Matrix3x2f pose,
 		int startX, int startY,
 		int endX, int endY,
@@ -52,7 +52,7 @@ public record ColoredRectangleRenderState(
 		@Nullable ScreenRectangle scissorArea, @Nullable ScreenRectangle bounds
 ) implements GuiElementRenderState {
 	public ColoredRectangleRenderState(
-			RenderPipeline pipeline, TextureSetup textureSetup,
+			GuiPipeline pipeline, TextureSetup textureSetup,
 			Matrix3x2f pose,
 			int startX, int startY,
 			int endX, int endY,

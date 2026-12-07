@@ -35,7 +35,7 @@ import java.util.List;
  * A {@link SpruceOption} allows to have an easy control over the widgets present in the list.
  *
  * @author LambdAurora
- * @version 12.0.0
+ * @version 13.0.0
  * @since 2.0.0
  */
 public class SpruceOptionListWidget extends SpruceEntryListWidget<SpruceOptionListWidget.OptionEntry> {
@@ -224,8 +224,8 @@ public class SpruceOptionListWidget extends SpruceEntryListWidget<SpruceOptionLi
 		/* Rendering */
 
 		@Override
-		protected void extractWidgetRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-			this.forEach(widget -> widget.extractRenderState(graphics, mouseX, mouseY, delta));
+		protected void extractWidgetRenderState(SpruceGuiGraphics graphics) {
+			this.forEach(widget -> widget.extractRenderState(graphics));
 		}
 
 		/* Narration */

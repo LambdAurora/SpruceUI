@@ -17,6 +17,7 @@ import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import org.jspecify.annotations.NullMarked;
@@ -25,7 +26,7 @@ import org.jspecify.annotations.NullMarked;
  * Represents a vanilla button wrapper for SpruceUI's own button widgets.
  *
  * @author LambdAurora
- * @version 9.0.0
+ * @version 13.0.0
  * @since 2.0.0
  */
 @Environment(EnvType.CLIENT)
@@ -39,9 +40,9 @@ public class VanillaButtonWrapper extends AbstractWidget implements SpruceElemen
 	}
 
 	@Override
-	public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 		this.widget.getPosition().setRelativeY(this.getY());
-		this.widget.extractRenderState(graphics, mouseX, mouseY, delta);
+		this.widget.extractRenderState(graphics);
 	}
 
 	@Override
@@ -75,8 +76,8 @@ public class VanillaButtonWrapper extends AbstractWidget implements SpruceElemen
 	}
 
 	@Override
-	public NarrationPriority narrationPriority() {
-		return this.widget.narrationPriority();
+	public NarrationPriority narrationPriority(NarrationTrigger trigger) {
+		return this.widget.narrationPriority(trigger);
 	}
 
 	@Override

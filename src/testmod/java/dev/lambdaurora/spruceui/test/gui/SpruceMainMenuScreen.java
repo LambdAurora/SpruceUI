@@ -36,7 +36,7 @@ public class SpruceMainMenuScreen extends SpruceScreen {
 	protected void init() {
 		super.init();
 
-		this.addRenderableOnly(new SpruceLabelWidget(Position.of(0, 8), this.title, this.width, SpruceTextAlignment.CENTER));
+		this.addRenderableWidget(new SpruceLabelWidget(Position.of(0, 8), this.title, this.width, SpruceTextAlignment.CENTER));
 
 		int startY = this.height / 4 + 48;
 		this.addRenderableWidget(new SpruceButtonWidget(Position.of(this, this.width / 2 - 100, startY), 200, 20, Component.literal("Option Test"),

@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * Represents the injection point for the {@link ScreenEvents} and {@link ResolutionChangeCallback} events.
  *
  * @author LambdAurora
- * @version 11.0.0
+ * @version 13.0.0
  * @since 11.0.0
  */
 @Environment(EnvType.CLIENT)
@@ -36,18 +36,18 @@ public class GuiMixin {
 			method = "extractRenderState",
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V"
+					target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
 			)
 	)
 	private void spruceui$onRenderScreen(
-			Screen currentScreen, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float tickDelta, Operation<Void> operation
+			Screen currentScreen, GuiGraphicsExtractor graphics, Operation<Void> operation
 	) {
 		var sprucedGraphics = SpruceGuiGraphics.of(graphics);
 
 		ScreenEvents.BEFORE_EXTRACT.forContext(currentScreen).invoker()
-				.onBeforeExtractScreen(currentScreen, sprucedGraphics, mouseX, mouseY, tickDelta);
-		operation.call(currentScreen, graphics, mouseX, mouseY, tickDelta);
+				.onBeforeExtractScreen(currentScreen, sprucedGraphics, sprucedGraphics.mouseX(), sprucedGraphics.mouseY(), sprucedGraphics.tickDelta());
+		operation.call(currentScreen, graphics);
 		ScreenEvents.AFTER_EXTRACT.forContext(currentScreen).invoker()
-				.onAfterExtractScreen(currentScreen, sprucedGraphics, mouseX, mouseY, tickDelta);
+				.onAfterExtractScreen(currentScreen, sprucedGraphics, sprucedGraphics.mouseX(), sprucedGraphics.mouseY(), sprucedGraphics.tickDelta());
 	}
 }

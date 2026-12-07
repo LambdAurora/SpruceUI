@@ -29,7 +29,7 @@ import java.util.function.Supplier;
  * Represents a screen.
  *
  * @author LambdAurora
- * @version 9.0.0
+ * @version 13.0.0
  * @since 2.0.0
  */
 public abstract class SpruceScreen extends Screen implements SprucePositioned, SpruceElement, SpruceRenderable {
@@ -102,16 +102,16 @@ public abstract class SpruceScreen extends Screen implements SprucePositioned, S
 	/* Render */
 
 	@Override
-	public final void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		this.extractRenderState(SpruceGuiGraphics.of(graphics), mouseX, mouseY, delta);
+	public final void extractRenderState(GuiGraphicsExtractor graphics) {
+		this.extractRenderState(SpruceGuiGraphics.of(graphics));
 	}
 
 	@Override
-	public void extractRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-		this.extractWidgets(graphics, mouseX, mouseY, delta);
+	public void extractRenderState(SpruceGuiGraphics graphics) {
+		this.extractWidgets(graphics);
 	}
 
-	public void extractWidgets(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics.vanilla(), mouseX, mouseY, delta);
+	public void extractWidgets(SpruceGuiGraphics graphics) {
+		super.extractRenderState(graphics.vanilla());
 	}
 }

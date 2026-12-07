@@ -36,7 +36,7 @@ import java.util.List;
  * Represents a container widget with tabs.
  *
  * @author LambdAurora
- * @version 12.0.0
+ * @version 13.0.0
  * @since 2.0.0
  */
 public class SpruceTabbedWidget extends AbstractSpruceParentWidget<SpruceWidget> {
@@ -175,7 +175,7 @@ public class SpruceTabbedWidget extends AbstractSpruceParentWidget<SpruceWidget>
 	/* Render */
 
 	@Override
-	protected void extractWidgetRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	protected void extractWidgetRenderState(SpruceGuiGraphics graphics) {
 		if (this.title != null) {
 			int y = this.getY() + 6;
 			for (var it = this.title.iterator(); it.hasNext(); y += 9) {
@@ -185,9 +185,9 @@ public class SpruceTabbedWidget extends AbstractSpruceParentWidget<SpruceWidget>
 				);
 			}
 		}
-		this.list.extractRenderState(graphics, mouseX, mouseY, delta);
+		this.list.extractRenderState(graphics);
 		if (this.list.getCurrentTab() != null)
-			this.list.getCurrentTab().container.extractRenderState(graphics, mouseX, mouseY, delta);
+			this.list.getCurrentTab().container.extractRenderState(graphics);
 	}
 
 	public static abstract class Entry extends SpruceEntryListWidget.Entry implements WithBackground {
@@ -227,8 +227,8 @@ public class SpruceTabbedWidget extends AbstractSpruceParentWidget<SpruceWidget>
 		/* Rendering */
 
 		@Override
-		protected void extractBackground(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-			this.getBackground().extractRenderState(graphics, this, 0, mouseX, mouseY, delta);
+		protected void extractBackground(SpruceGuiGraphics graphics) {
+			this.getBackground().extractRenderState(graphics, this, 0);
 		}
 	}
 
@@ -282,7 +282,7 @@ public class SpruceTabbedWidget extends AbstractSpruceParentWidget<SpruceWidget>
 		/* Render */
 
 		@Override
-		protected void extractWidgetRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
+		protected void extractWidgetRenderState(SpruceGuiGraphics graphics) {
 			int y = this.getY() + 4;
 			for (var it = this.title.iterator(); it.hasNext(); y += 9) {
 				var line = it.next();
@@ -302,8 +302,8 @@ public class SpruceTabbedWidget extends AbstractSpruceParentWidget<SpruceWidget>
 		}
 
 		@Override
-		protected void extractBackground(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-			super.extractBackground(graphics, mouseX, mouseY, delta);
+		protected void extractBackground(SpruceGuiGraphics graphics) {
+			super.extractBackground(graphics);
 			if (this.isFocused() && this.parent.isFocused())
 				graphics.fill(this.getX(), this.getY(),
 						this.getX() + this.getWidth(),
@@ -362,8 +362,8 @@ public class SpruceTabbedWidget extends AbstractSpruceParentWidget<SpruceWidget>
 		/* Rendering */
 
 		@Override
-		protected void extractWidgetRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-			this.separatorWidget.extractRenderState(graphics, mouseX, mouseY, delta);
+		protected void extractWidgetRenderState(SpruceGuiGraphics graphics) {
+			this.separatorWidget.extractRenderState(graphics);
 		}
 
 		@Override

@@ -31,7 +31,7 @@ import java.util.function.Consumer;
  * Represents a label widget.
  *
  * @author LambdAurora
- * @version 12.0.0
+ * @version 13.0.0
  * @since 1.0.0
  */
 public class SpruceLabelWidget extends AbstractSpruceWidget implements Tooltipable, WithBorder {
@@ -213,7 +213,7 @@ public class SpruceLabelWidget extends AbstractSpruceWidget implements Tooltipab
 	/* Rendering */
 
 	@Override
-	protected void extractWidgetRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	protected void extractWidgetRenderState(SpruceGuiGraphics graphics) {
 		int y = this.getY() + 2;
 		for (var it = this.lines.iterator(); it.hasNext(); y += 9) {
 			var line = it.next();
@@ -225,10 +225,10 @@ public class SpruceLabelWidget extends AbstractSpruceWidget implements Tooltipab
 			graphics.shadowedText(this.client.font, line, x, y, this.color);
 		}
 
-		this.getBorder().extractRenderState(graphics, this, mouseX, mouseY, delta);
+		this.getBorder().extractRenderState(graphics, this);
 
 		if (!this.dragging) {
-			Tooltip.queueFor(this, mouseX, mouseY, this.tooltipTicks,
+			Tooltip.queueFor(this, graphics.mouseX(), graphics.mouseY(), this.tooltipTicks,
 					i -> this.tooltipTicks = i, this.lastTick, i -> this.lastTick = i);
 		}
 	}

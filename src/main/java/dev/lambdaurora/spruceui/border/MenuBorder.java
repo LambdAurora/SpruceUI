@@ -13,7 +13,7 @@ import dev.lambdaurora.spruceui.SpruceTextures;
 import dev.lambdaurora.spruceui.render.SpruceGuiGraphics;
 import dev.lambdaurora.spruceui.widget.SpruceWidget;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -24,7 +24,7 @@ import net.minecraft.resources.Identifier;
  * @param bottom {@code true} if a bottom border is present, or {@code false} otherwise
  * @param left {@code true} if a left border is present, or {@code false} otherwise
  * @author LambdAurora
- * @version 8.0.0
+ * @version 13.0.0
  * @since 5.1.0
  */
 public record MenuBorder(boolean top, boolean right, boolean bottom, boolean left) implements Border {
@@ -35,7 +35,7 @@ public record MenuBorder(boolean top, boolean right, boolean bottom, boolean lef
 	public static final MenuBorder TAB_LIST = new MenuBorder(true, true, true, false);
 
 	@Override
-	public void extractRenderState(SpruceGuiGraphics graphics, SpruceWidget widget, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(SpruceGuiGraphics graphics, SpruceWidget widget) {
 		if (this.top) {
 			Identifier topTexture = CLIENT.level == null
 					? SpruceTextures.MENU_TOP_BORDER
@@ -48,7 +48,7 @@ public record MenuBorder(boolean top, boolean right, boolean bottom, boolean lef
 			}
 
 			graphics.blit(
-					RenderPipelines.GUI_TEXTURED,
+					GuiPipeline.TEXTURED,
 					topTexture,
 					widget.getX(), widget.getY(),
 					0, 0,
@@ -62,7 +62,7 @@ public record MenuBorder(boolean top, boolean right, boolean bottom, boolean lef
 					? SpruceTextures.MENU_TOP_RIGHT_BORDER
 					: SpruceTextures.INWORLD_MENU_TOP_RIGHT_BORDER;
 			graphics.blit(
-					RenderPipelines.GUI_TEXTURED,
+					GuiPipeline.TEXTURED,
 					cornerTexture,
 					widget.getEndX() - THICKNESS, widget.getY(),
 					0, 0,
@@ -89,7 +89,7 @@ public record MenuBorder(boolean top, boolean right, boolean bottom, boolean lef
 			}
 
 			graphics.blit(
-					RenderPipelines.GUI_TEXTURED, rightTexture,
+					GuiPipeline.TEXTURED, rightTexture,
 					widget.getEndX() - THICKNESS, y,
 					0, 0,
 					THICKNESS, height,
@@ -101,7 +101,7 @@ public record MenuBorder(boolean top, boolean right, boolean bottom, boolean lef
 			Identifier cornerTexture = CLIENT.level == null
 					? SpruceTextures.MENU_BOTTOM_RIGHT_BORDER : SpruceTextures.INWORLD_MENU_BOTTOM_RIGHT_BORDER;
 			graphics.blit(
-					RenderPipelines.GUI_TEXTURED,
+					GuiPipeline.TEXTURED,
 					cornerTexture,
 					widget.getEndX() - THICKNESS, widget.getEndY() - THICKNESS,
 					0, 0,
@@ -122,7 +122,7 @@ public record MenuBorder(boolean top, boolean right, boolean bottom, boolean lef
 			}
 
 			graphics.blit(
-					RenderPipelines.GUI_TEXTURED,
+					GuiPipeline.TEXTURED,
 					bottomTexture,
 					widget.getX(), widget.getEndY() - THICKNESS,
 					0, 0,

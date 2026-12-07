@@ -27,7 +27,7 @@ import java.util.Optional;
  * Represents a separator element.
  *
  * @author LambdAurora
- * @version 8.0.0
+ * @version 13.0.0
  * @since 1.0.1
  */
 public class SpruceSeparatorWidget extends AbstractSpruceWidget implements Tooltipable {
@@ -117,7 +117,7 @@ public class SpruceSeparatorWidget extends AbstractSpruceWidget implements Toolt
 	/* Rendering */
 
 	@Override
-	protected void extractWidgetRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	protected void extractWidgetRenderState(SpruceGuiGraphics graphics) {
 		int lineY = this.getY() + this.getHeight() / 2 - 1;
 
 		if (this.title != null) {
@@ -136,7 +136,7 @@ public class SpruceSeparatorWidget extends AbstractSpruceWidget implements Toolt
 			graphics.fill(this.getX(), lineY, this.getX() + this.getWidth(), lineY + 2, ColorUtil.TEXT_COLOR);
 		}
 
-		Tooltip.queueFor(this, mouseX, mouseY, this.tooltipTicks, i -> this.tooltipTicks = i, this.lastTick, i -> this.lastTick = i);
+		Tooltip.queueFor(this, graphics.mouseX(), graphics.mouseY(), this.tooltipTicks, i -> this.tooltipTicks = i, this.lastTick, i -> this.lastTick = i);
 	}
 
 	/* Narration */

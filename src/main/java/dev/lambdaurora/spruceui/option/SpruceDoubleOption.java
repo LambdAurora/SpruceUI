@@ -60,11 +60,11 @@ public class SpruceDoubleOption extends SpruceOption {
 	}
 
 	public double getRatio(double value) {
-		return Mth.clamp((this.adjust(value) - this.min) / (this.max - this.min), 0.0D, 1.0D);
+		return Math.clamp((this.adjust(value) - this.min) / (this.max - this.min), 0.0D, 1.0D);
 	}
 
 	public double getValue(double ratio) {
-		return this.adjust(Mth.lerp(Mth.clamp(ratio, 0.0D, 1.0D), this.min, this.max));
+		return this.adjust(Mth.lerp(Math.clamp(ratio, 0.0D, 1.0D), this.min, this.max));
 	}
 
 	private double adjust(double value) {
@@ -72,7 +72,7 @@ public class SpruceDoubleOption extends SpruceOption {
 			value = this.step * (float) Math.round(value / (double) this.step);
 		}
 
-		return Mth.clamp(value, this.min, this.max);
+		return Math.clamp(value, this.min, this.max);
 	}
 
 	public double getMin() {

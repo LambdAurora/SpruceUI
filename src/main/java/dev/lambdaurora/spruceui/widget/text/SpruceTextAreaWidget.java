@@ -17,9 +17,9 @@ import dev.lambdaurora.spruceui.render.SpruceGuiGraphics;
 import dev.lambdaurora.spruceui.util.ColorUtil;
 import dev.lambdaurora.spruceui.util.MultilineText;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
@@ -31,7 +31,7 @@ import java.util.List;
  * Represents a text area widget.
  *
  * @author LambdAurora
- * @version 12.0.0
+ * @version 13.0.0
  * @since 1.6.3
  */
 public class SpruceTextAreaWidget extends AbstractSpruceTextInputWidget<SpruceTextAreaWidget.Cursor> {
@@ -459,8 +459,8 @@ public class SpruceTextAreaWidget extends AbstractSpruceTextInputWidget<SpruceTe
 	/* Rendering */
 
 	@Override
-	protected void extractWidgetRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-		super.extractWidgetRenderState(graphics, mouseX, mouseY, delta);
+	protected void extractWidgetRenderState(SpruceGuiGraphics graphics) {
+		super.extractWidgetRenderState(graphics);
 
 		this.drawText(graphics);
 		this.drawCursor(graphics);
@@ -531,7 +531,7 @@ public class SpruceTextAreaWidget extends AbstractSpruceTextInputWidget<SpruceTe
 		int x2 = x + this.font.width(selected);
 		int y2 = lineY + this.font.lineHeight;
 
-		graphics.fill(RenderPipelines.GUI_TEXT_HIGHLIGHT, x, lineY, x2, y2, 0xff0000ff);
+		graphics.fill(GuiPipeline.TEXT_HIGHLIGHT, x, lineY, x2, y2, 0xff0000ff);
 	}
 
 	/**

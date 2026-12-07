@@ -32,7 +32,7 @@ import java.util.function.Supplier;
  *
  * @param <T> the type of the screen handler
  * @author LambdAurora
- * @version 9.0.0
+ * @version 13.0.0
  * @since 3.3.0
  */
 public abstract class SpruceHandledScreen<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> implements SprucePositioned, SpruceElement {
@@ -105,20 +105,20 @@ public abstract class SpruceHandledScreen<T extends AbstractContainerMenu> exten
 	/* Render */
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
-		this.extractWidgets(graphics, mouseX, mouseY, delta);
-		this.extractTitle(graphics, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		this.extractWidgets(graphics);
+		this.extractTitle(graphics);
 		Tooltip.extractAllRenderStates(graphics);
 	}
 
-	public void extractTitle(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractTitle(GuiGraphicsExtractor graphics) {
 	}
 
-	public void extractWidgets(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractWidgets(GuiGraphicsExtractor graphics) {
 		for (var element : this.children()) {
 			if (element instanceof Renderable drawable)
-				drawable.extractRenderState(graphics, mouseX, mouseY, delta);
+				drawable.extractRenderState(graphics);
 		}
 	}
 }

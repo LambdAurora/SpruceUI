@@ -17,7 +17,7 @@ import dev.lambdaurora.spruceui.widget.SpruceWidget;
  * Represents a simple solid border to draw around a widget.
  *
  * @author LambdAurora
- * @version 8.0.0
+ * @version 13.0.0
  * @since 6.0.0
  */
 public final class SimpleBorder implements Border {
@@ -48,7 +48,7 @@ public final class SimpleBorder implements Border {
 	}
 
 	@Override
-	public void extractRenderState(SpruceGuiGraphics graphics, SpruceWidget widget, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(SpruceGuiGraphics graphics, SpruceWidget widget) {
 		int x = widget.getX();
 		int y = widget.getY();
 		int right = x + widget.getWidth();

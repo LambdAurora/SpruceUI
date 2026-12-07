@@ -72,7 +72,7 @@ public final class Tooltip implements SprucePositioned {
 	 * @param graphics The GuiGraphicsExtractor instance used to render.
 	 */
 	public void extractRenderState(GuiGraphicsExtractor graphics) {
-		graphics.tooltip(Minecraft.getInstance().font, this.components, this.x, this.y, this.positioner, this.style, false);
+		graphics.tooltip(Minecraft.getInstance().font, this.components, this.x, this.y, this.positioner, this.style, 0);
 	}
 
 	/**

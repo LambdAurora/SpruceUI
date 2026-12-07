@@ -10,14 +10,13 @@
 package dev.lambdaurora.spruceui.render;
 
 import com.mojang.blaze3d.platform.cursor.CursorType;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import dev.lambdaurora.spruceui.impl.GuiGraphicsAccessor;
 import dev.lambdaurora.spruceui.render.state.ColoredRectangleRenderState;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -30,7 +29,7 @@ import org.jspecify.annotations.Nullable;
  * Represents a wrapper around {@link GuiGraphicsExtractor} with extra features.
  *
  * @author LambdAurora
- * @version 12.0.0
+ * @version 13.0.0
  * @since 8.0.0
  */
 public final class SpruceGuiGraphics {
@@ -61,6 +60,24 @@ public final class SpruceGuiGraphics {
 
 	public int guiHeight() {
 		return this.wrapped.guiHeight();
+	}
+
+	/// {@return the mouse cursor X-coordinate}
+	/// @see GuiGraphicsExtractor#mouseX()
+	public int mouseX() {
+		return this.wrapped.mouseX();
+	}
+
+	/// {@return the mouse cursor Y-coordinate}
+	/// @see GuiGraphicsExtractor#mouseY()
+	public int mouseY() {
+		return this.wrapped.mouseY();
+	}
+
+	/// {@return the tick delta}
+	/// @see GuiGraphicsExtractor#partialTicks()
+	public float tickDelta() {
+		return this.wrapped.partialTicks();
 	}
 
 	public Matrix3x2fStack pose() {
@@ -114,10 +131,10 @@ public final class SpruceGuiGraphics {
 	 * @param endX the end X-coordinate
 	 * @param endY the end Y-coordinate
 	 * @param color the ARGB color
-	 * @see #fill(RenderPipeline, int, int, int, int, int)
+	 * @see #fill(GuiPipeline, int, int, int, int, int)
 	 */
 	public void fill(int startX, int startY, int endX, int endY, int color) {
-		this.fill(RenderPipelines.GUI, startX, startY, endX, endY, color);
+		this.fill(GuiPipeline.DEFAULT, startX, startY, endX, endY, color);
 	}
 
 	/**
@@ -131,7 +148,7 @@ public final class SpruceGuiGraphics {
 	 * @param color the ARGB color
 	 * @see #fill(int, int, int, int, int)
 	 */
-	public void fill(RenderPipeline pipeline, int startX, int startY, int endX, int endY, int color) {
+	public void fill(GuiPipeline pipeline, int startX, int startY, int endX, int endY, int color) {
 		if (startX < endX) {
 			int i = startX;
 			startX = endX;
@@ -156,14 +173,14 @@ public final class SpruceGuiGraphics {
 			int colorTopLeft, int colorTopRight, int colorBottomRight, int colorBottomLeft
 	) {
 		this.fillGradient(
-				RenderPipelines.GUI,
+				GuiPipeline.DEFAULT,
 				startX, startY, endX, endY,
 				colorTopLeft, colorTopRight, colorBottomRight, colorBottomLeft
 		);
 	}
 
 	public void fillGradient(
-			RenderPipeline pipeline,
+			GuiPipeline pipeline,
 			int startX, int startY, int endX, int endY,
 			int colorTopLeft, int colorTopRight, int colorBottomRight, int colorBottomLeft
 	) {
@@ -187,7 +204,7 @@ public final class SpruceGuiGraphics {
 	}
 
 	private void submitColoredRectangle(
-			RenderPipeline pipeline, TextureSetup textureSetup, int startX, int startY, int endX, int endY,
+			GuiPipeline pipeline, TextureSetup textureSetup, int startX, int startY, int endX, int endY,
 			int colorTopLeft, @Nullable Integer colorTopRight, @Nullable Integer colorBottomRight, @Nullable Integer colorBottomLeft
 	) {
 		this.addGuiElement(
@@ -203,22 +220,22 @@ public final class SpruceGuiGraphics {
 	}
 
 	public void blitSprite(
-			RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height
+			GuiPipeline pipeline, Identifier sprite, int x, int y, int width, int height
 	) {
 		this.wrapped.blitSprite(pipeline, sprite, x, y, width, height);
 	}
 
 	public void blitSprite(
-			RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height, int color
+			GuiPipeline pipeline, Identifier sprite, int x, int y, int width, int height, int color
 	) {
 		this.wrapped.blitSprite(pipeline, sprite, x, y, width, height, color);
 	}
 
 	public void blit(
-			RenderPipeline renderPipeline, Identifier texture,
+			GuiPipeline pipeline, Identifier texture,
 			int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight
 	) {
-		this.wrapped.blit(renderPipeline, texture, x, y, u, v, width, height, width, height, textureWidth, textureHeight);
+		this.wrapped.blit(pipeline, texture, x, y, u, v, width, height, width, height, textureWidth, textureHeight);
 	}
 
 	public void text(

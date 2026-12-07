@@ -55,7 +55,7 @@ lambdamcdev {
 			withIcon("assets/${lambdamcdev.namespace.get()}/icon.png")
 			withEnvironment("client")
 			withDepend("fabricloader", ">=${libs.versions.fabric.loader.get()}")
-			withDepend("minecraft", "~26.3-")
+			withDepend("minecraft", "~26.4-")
 			withDepend("fabric-resource-loader-v1", ">=2.0.5")
 			withDepend("java", ">=${project.property("java_version")}")
 			withDepend("yumi_mc_core", "^${libs.versions.yumi.mc.foundation.get()}")

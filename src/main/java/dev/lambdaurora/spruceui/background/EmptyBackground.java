@@ -16,7 +16,7 @@ import dev.lambdaurora.spruceui.widget.SpruceWidget;
  * Represents an empty background.
  *
  * @author LambdAurora
- * @version 8.0.0
+ * @version 13.0.0
  * @since 2.0.0
  */
 public final class EmptyBackground implements Background {
@@ -26,7 +26,7 @@ public final class EmptyBackground implements Background {
 	}
 
 	@Override
-	public void extractRenderState(SpruceGuiGraphics graphics, SpruceWidget widget, int vOffset, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(SpruceGuiGraphics graphics, SpruceWidget widget, int vOffset) {
 	}
 
 	@Override

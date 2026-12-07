@@ -16,11 +16,11 @@ import dev.lambdaurora.spruceui.widget.SpruceWidget;
  * Represents a border to draw around a widget.
  *
  * @author LambdAurora
- * @version 8.0.0
+ * @version 13.0.0
  * @since 2.0.0
  */
 public interface Border {
-	void extractRenderState(SpruceGuiGraphics graphics, SpruceWidget widget, int mouseX, int mouseY, float delta);
+	void extractRenderState(SpruceGuiGraphics graphics, SpruceWidget widget);
 
 	/**
 	 * Returns the thickness of the top border.

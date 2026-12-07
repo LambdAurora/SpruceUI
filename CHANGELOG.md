@@ -176,4 +176,9 @@
 - Updated to Minecraft 26.3.
 - Updated [Yumi Minecraft Libraries: Foundation].
 
+## 13.0.0
+
+- Updated to Minecraft 26.4.
+- Updated [Yumi Minecraft Libraries: Foundation].
+
 [Yumi Minecraft Libraries: Foundation]: https://github.com/YumiProject/yumi-minecraft-foundation-library "Yumi Minecraft Foundation Library page"

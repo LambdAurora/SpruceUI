@@ -25,13 +25,12 @@ import dev.lambdaurora.spruceui.widget.SpruceWidgetWithBorder;
 import dev.lambdaurora.spruceui.widget.WithBackground;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.navigation.ScreenAxis;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.AbstractList;
@@ -43,7 +42,7 @@ import java.util.List;
  *
  * @param <E> the type of entry
  * @author LambdAurora
- * @version 12.0.0
+ * @version 13.0.0
  * @since 2.0.0
  */
 public abstract class SpruceEntryListWidget<E extends SpruceEntryListWidget.Entry> extends AbstractSpruceParentWidget<E>
@@ -162,7 +161,7 @@ public abstract class SpruceEntryListWidget<E extends SpruceEntryListWidget.Entr
 	 * @param amount the scroll amount
 	 */
 	public void setScrollAmount(double amount) {
-		this.scrollAmount = Mth.clamp(amount, 0, this.getMaxScroll());
+		this.scrollAmount = Math.clamp(amount, 0, this.getMaxScroll());
 		this.anchor.setRelativeY((int) (this.anchorYOffset + this.getBorder().getThickness() - this.scrollAmount));
 
 		for (var entry : this.entries) {
@@ -322,7 +321,7 @@ public abstract class SpruceEntryListWidget<E extends SpruceEntryListWidget.Entr
 			} else {
 				double d = Math.max(1, this.getMaxScroll());
 				int height = this.height;
-				int j = Mth.clamp((int) ((float) (height * height) / (float) this.getMaxPosition()), 32, height - 8);
+				int j = Math.clamp((int) ((float) (height * height) / (float) this.getMaxPosition()), 32, height - 8);
 				double e = Math.max(1, d / (double) (height - j));
 				this.setScrollAmount(this.getScrollAmount() + deltaY * e);
 			}
@@ -341,19 +340,19 @@ public abstract class SpruceEntryListWidget<E extends SpruceEntryListWidget.Entr
 	/* Rendering */
 
 	@Override
-	protected void extractBackground(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-		this.getBackground().extractRenderState(graphics, this, 0, mouseX, mouseY, delta);
+	protected void extractBackground(SpruceGuiGraphics graphics) {
+		this.getBackground().extractRenderState(graphics, this, 0);
 	}
 
 	@Override
-	protected void extractWidgetRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
+	protected void extractWidgetRenderState(SpruceGuiGraphics graphics) {
 		int left = this.getInnerBorderedX();
 		int right = this.getEndInnerBorderedX();
 		int top = this.getInnerBorderedY();
 		int bottom = this.getEndInnerBorderedY();
 
 		graphics.enableScissor(left, top, right, bottom);
-		this.entries.forEach(e -> e.extractRenderState(graphics, mouseX, mouseY, delta));
+		this.entries.forEach(e -> e.extractRenderState(graphics));
 		graphics.disableScissor();
 
 		// Render the transition thingy.
@@ -368,31 +367,31 @@ public abstract class SpruceEntryListWidget<E extends SpruceEntryListWidget.Entr
 		}
 
 		// Scrollbar
-		this.extractScrollbar(graphics, mouseX, mouseY);
+		this.extractScrollbar(graphics);
 
-		this.getBorder().extractRenderState(graphics, this, mouseX, mouseY, delta);
+		this.getBorder().extractRenderState(graphics, this);
 	}
 
-	protected void extractScrollbar(SpruceGuiGraphics graphics, int mouseX, int mouseY) {
+	protected void extractScrollbar(SpruceGuiGraphics graphics) {
 		if (this.isScrollbarVisible()) {
 			int top = this.getInnerBorderedY();
 			int height = this.getInnerBorderedHeight();
 			int scrollbarX = this.getScrollbarPositionX();
 			int scrollerHeight = (int) ((float) (height * height) / (float) this.getMaxPosition());
-			scrollerHeight = Mth.clamp(scrollerHeight, 32, height - 8);
+			scrollerHeight = Math.clamp(scrollerHeight, 32, height - 8);
 			int scrollbarY = (int) this.getScrollAmount() * (height - scrollerHeight) / this.getMaxScroll() + top;
 			if (scrollbarY < top) {
 				scrollbarY = top;
 			}
 
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SpruceTextures.SCROLLER_BACKGROUND,
+			graphics.blitSprite(GuiPipeline.TEXTURED, SpruceTextures.SCROLLER_BACKGROUND,
 					scrollbarX, top, 6, this.getInnerBorderedHeight()
 			);
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SpruceTextures.SCROLLER,
+			graphics.blitSprite(GuiPipeline.TEXTURED, SpruceTextures.SCROLLER,
 					scrollbarX, scrollbarY, 6, scrollerHeight
 			);
 
-			if (this.isOverScrollbar(mouseX, mouseY)) {
+			if (this.isOverScrollbar(graphics.mouseX(), graphics.mouseY())) {
 				graphics.requestCursor(this.scrolling ? CursorTypes.RESIZE_NS : CursorTypes.POINTING_HAND);
 			}
 		}

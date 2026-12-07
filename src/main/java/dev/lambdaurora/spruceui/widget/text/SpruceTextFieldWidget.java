@@ -17,11 +17,11 @@ import dev.lambdaurora.spruceui.tooltip.Tooltip;
 import dev.lambdaurora.spruceui.tooltip.TooltipData;
 import dev.lambdaurora.spruceui.tooltip.Tooltipable;
 import dev.lambdaurora.spruceui.util.ColorUtil;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.navigation.ScreenAxis;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
@@ -38,7 +38,7 @@ import java.util.function.Predicate;
  * Represents a text field widget.
  *
  * @author LambdAurora
- * @version 12.0.0
+ * @version 13.0.0
  * @since 2.1.0
  */
 public class SpruceTextFieldWidget extends AbstractSpruceTextInputWidget<SpruceTextFieldWidget.Cursor> implements Tooltipable {
@@ -201,7 +201,7 @@ public class SpruceTextFieldWidget extends AbstractSpruceTextInputWidget<SpruceT
 			this.firstCharacterIndex -= this.firstCharacterIndex - this.cursor.column;
 		}
 
-		this.firstCharacterIndex = Mth.clamp(this.firstCharacterIndex, 0, textLength);
+		this.firstCharacterIndex = Math.clamp(this.firstCharacterIndex, 0, textLength);
 	}
 
 	private void onChanged() {
@@ -419,14 +419,14 @@ public class SpruceTextFieldWidget extends AbstractSpruceTextInputWidget<SpruceT
 	/* Rendering */
 
 	@Override
-	protected void extractWidgetRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-		super.extractWidgetRenderState(graphics, mouseX, mouseY, delta);
+	protected void extractWidgetRenderState(SpruceGuiGraphics graphics) {
+		super.extractWidgetRenderState(graphics);
 
 		this.drawText(graphics);
 		this.drawCursor(graphics);
 
 		if (!this.dragging && this.editingTime == 0) {
-			Tooltip.queueFor(this, mouseX, mouseY, this.tooltipTicks,
+			Tooltip.queueFor(this, graphics.mouseX(), graphics.mouseY(), this.tooltipTicks,
 					i -> this.tooltipTicks = i, this.lastTick, i -> this.lastTick = i);
 		} else if (this.editingTime < Util.getMillis()) {
 			this.editingTime = 0;
@@ -484,7 +484,7 @@ public class SpruceTextFieldWidget extends AbstractSpruceTextInputWidget<SpruceT
 		int x2 = x + this.client.font.width(selected);
 		int y2 = lineY + this.client.font.lineHeight;
 
-		graphics.fill(RenderPipelines.GUI_TEXT_HIGHLIGHT, x, lineY, x2, y2, 0xff0000ff);
+		graphics.fill(GuiPipeline.TEXT_HIGHLIGHT, x, lineY, x2, y2, 0xff0000ff);
 	}
 
 	/**
@@ -566,7 +566,7 @@ public class SpruceTextFieldWidget extends AbstractSpruceTextInputWidget<SpruceT
 
 			if (amount < 0 && this.column <= SpruceTextFieldWidget.this.firstCharacterIndex) {
 				SpruceTextFieldWidget.this.firstCharacterIndex =
-						Mth.clamp(SpruceTextFieldWidget.this.firstCharacterIndex = this.column - 1, 0, text.length());
+						Math.clamp(SpruceTextFieldWidget.this.firstCharacterIndex = this.column - 1, 0, text.length());
 			}
 		}
 

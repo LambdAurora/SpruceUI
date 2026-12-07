@@ -27,7 +27,7 @@ import java.util.function.Consumer;
  * Represents a container widget.
  *
  * @author LambdAurora
- * @version 8.0.0
+ * @version 13.0.0
  * @since 2.0.0
  */
 public class SpruceContainerWidget extends AbstractSpruceParentWidget<SpruceWidget> implements WithBackground, WithBorder {
@@ -78,14 +78,14 @@ public class SpruceContainerWidget extends AbstractSpruceParentWidget<SpruceWidg
 	/* Rendering */
 
 	@Override
-	protected void extractWidgetRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-		this.forEach(child -> child.extractRenderState(graphics, mouseX, mouseY, delta));
-		this.getBorder().extractRenderState(graphics, this, mouseX, mouseY, delta);
+	protected void extractWidgetRenderState(SpruceGuiGraphics graphics) {
+		this.forEach(child -> child.extractRenderState(graphics));
+		this.getBorder().extractRenderState(graphics, this);
 	}
 
 	@Override
-	protected void extractBackground(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-		this.getBackground().extractRenderState(graphics, this, 0, mouseX, mouseY, delta);
+	protected void extractBackground(SpruceGuiGraphics graphics) {
+		this.getBackground().extractRenderState(graphics, this, 0);
 	}
 
 	public interface ChildrenFactory {
