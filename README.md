@@ -33,14 +33,14 @@ dependencies {
 	/* Fabric definitions */
 
 	include(modImplementation("dev.lambdaurora:spruceui:${project.spruceui_version}"))
-	include("dev.yumi.mc.core:yumi-mc-foundation:1.1.1+26.2")
+	include("dev.yumi.mc.core:yumi-mc-foundation:1.2.1+26.4")
 }
 ```
 
 And this to your `gradle.properties`:
 
 ```properties
-spruceui_version=11.0.0+26.1
+spruceui_version=13.0.0+26.4
 ```
 
 It will JAR-in-JAR SpruceUI so users of your mod don't need to download it separately!
@@ -53,9 +53,9 @@ Defining the dependency on NeoForge is slightly different:
 dependencies {
 	val spruceui = implementation("dev.lambdaurora:spruceui:${project.spruceui_version}")
 
-	jarJar("dev.yumi.mc.core:yumi-mc-foundation:1.1.1+26.2")
+	jarJar("dev.yumi.mc.core:yumi-mc-foundation:1.2.1+26.4")
 	jarJar(spruceui) {
-		jarJar.pin(it, "[11.0.0,12.0.0)")
+		jarJar.pin(it, "[13.0.0,14.0.0)")
 	}
 }
 ```
