@@ -33,7 +33,7 @@ java {
 	withSourcesJar()
 }
 
-val testmod: SourceSet by sourceSets.creating {
+val testmodSourceSet = sourceSets.create("testmod") {
 	this.compileClasspath += sourceSets.main.get().compileClasspath
 	this.runtimeClasspath += sourceSets.main.get().runtimeClasspath
 }
@@ -135,7 +135,7 @@ dependencies {
 	"testmodImplementation"(sourceSets.main.get().output)
 }
 
-val convertAWtoAT by tasks.registering(ConvertAccessWidenerToTransformer::class) {
+val convertAWtoATTask = tasks.register("convertAWtoAT",ConvertAccessWidenerToTransformer::class) {
 	this.group = "generation"
 	this.input = project.file("src/main/resources/spruceui.classtweaker")
 	this.output = project.layout.buildDirectory.get().file("generated/accesstransformer.cfg")
@@ -155,7 +155,7 @@ tasks.jar {
 		rename { "${it}_${inputs.properties["archivesName"]}" }
 	}
 
-	from(convertAWtoAT) {
+	from(convertAWtoATTask) {
 		into("META-INF")
 	}
 }
@@ -170,7 +170,7 @@ tasks.named<Jar>("sourcesJar") {
 
 val testmodJar = tasks.register<Jar>("testmodJar") {
 	this.group = "build"
-	this.from(testmod.output)
+	this.from(testmodSourceSet.output)
 	this.archiveClassifier = "testmod"
 }
 tasks.build.get().dependsOn(testmodJar)
