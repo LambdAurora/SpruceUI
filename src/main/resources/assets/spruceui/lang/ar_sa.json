@@ -1,0 +1,12 @@
+{
+  "spruceui.reset": "إعادة تعيين",
+  "spruceui.gui.unbind": "إلغاء الربط",
+  "spruceui.narrator.separator": "فاصل %s",
+  "spruceui.narration.toggle_switch": "مفتاح تبديل: %s، بالحالة %s",
+  "spruceui.options.generic": "%s: %s",
+  "spruceui.options.generic.fancy": "فاخر",
+  "spruceui.options.generic.fast": "سريع",
+  "spruceui.options.generic.fastest": "الأسرع",
+  "spruceui.options.generic.simple": "بسيط",
+  "spruceui.widget.separator": "فاصل"
+}
